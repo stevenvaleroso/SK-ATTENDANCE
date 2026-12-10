@@ -231,6 +231,25 @@ const attendanceActivities = [
   'Administrative Tasks',
 ];
 
+const activityAccomplishmentDescriptions = {
+  'Regular Duty': 'Completed regular duties.',
+  'General Cleaning': 'Completed general cleaning.',
+  'Event Preparation': 'Prepared for an event.',
+  'Event Facilitation': 'Facilitated event activities.',
+  'Volunteer Work': 'Participated in volunteer work.',
+  'Administrative Tasks': 'Completed administrative tasks.',
+};
+
+function getActivityAccomplishment(value, activity) {
+  const description = String(value || '').trim();
+  return (
+    activityAccomplishmentDescriptions[description] ||
+    description ||
+    activityAccomplishmentDescriptions[activity] ||
+    activityAccomplishmentDescriptions['Regular Duty']
+  );
+}
+
 function computeStatusFromTimeIn(timeIn, activity = 'Regular Duty') {
   const mins = parseClockToMinutes(timeIn);
   if (mins === null) return 'Absent';
@@ -973,7 +992,10 @@ export default function AdminWorkspace() {
           timeOut: tOut,
           activity,
           hoursAccumulated: hrs,
-          accomplishment: saved?.description || rec.accomplishment || activity,
+          accomplishment: getActivityAccomplishment(
+            saved?.description || rec.accomplishment,
+            activity
+          ),
         };
       });
 
@@ -990,7 +1012,7 @@ export default function AdminWorkspace() {
           timeOut: '',
           activity: attendanceActivities.includes(entry.description) ? entry.description : '',
           hoursAccumulated: 0,
-          accomplishment: entry.description,
+          accomplishment: getActivityAccomplishment(entry.description),
         }));
 
       const rows = [...attendanceRows, ...savedOnlyRows].sort((a, b) =>
@@ -2271,7 +2293,7 @@ export default function AdminWorkspace() {
                           .
                         </p>
                         <p className="text-[11px] text-slate-500 mt-1">
-                          Activity names are added to the accomplishment entries automatically. You can edit or add details before saving.
+                          Each entry starts with a short, past-tense summary. Edit it to add details before saving.
                         </p>
                         {selectedOfficer && (
                           <p className="text-[11px] text-blue-700 mt-2">

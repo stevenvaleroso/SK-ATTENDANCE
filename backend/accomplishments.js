@@ -1,3 +1,16 @@
+const activityDescriptions = {
+  'Regular Duty': 'Completed regular duties.',
+  'General Cleaning': 'Completed general cleaning.',
+  'Event Preparation': 'Prepared for an event.',
+  'Event Facilitation': 'Facilitated event activities.',
+  'Volunteer Work': 'Participated in volunteer work.',
+  'Administrative Tasks': 'Completed administrative tasks.',
+};
+
+export function getActivityAccomplishment(activity) {
+  return activityDescriptions[activity] || 'Completed assigned duties.';
+}
+
 export async function ensureAccomplishmentEntry(conn, personnelId, attendanceDate, activity) {
   const [existing] = await conn.query(
     `SELECT id FROM accomplishments
@@ -10,7 +23,7 @@ export async function ensureAccomplishmentEntry(conn, personnelId, attendanceDat
   const [result] = await conn.query(
     `INSERT INTO accomplishments (personnel_id, entry_date, report_month, description, report_status)
      VALUES (?, ?, ?, ?, 'Draft')`,
-    [personnelId, attendanceDate, attendanceDate.slice(0, 7), activity]
+    [personnelId, attendanceDate, attendanceDate.slice(0, 7), getActivityAccomplishment(activity)]
   );
   return result.insertId;
 }

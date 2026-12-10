@@ -6,9 +6,7 @@ import {
   CreditCard,
   Check,
   Lock,
-  AlertCircle,
   ChevronDown,
-  ClipboardCheck,
 } from 'lucide-react';
 import { useNfcScanner } from '../hooks/useNfcScanner';
 import skCover from '../assets/SKCOVER.jpg';
@@ -60,7 +58,7 @@ export default function KioskAttendance() {
         if (!selectedActivity) {
           setResult({
             activityRequired: true,
-            message: 'Please select an activity before tapping your NFC card.',
+            message: 'Please select a designated activity before tapping your NFC card to record attendance.',
           });
           setScreenState('ERROR');
           return;
@@ -176,9 +174,9 @@ export default function KioskAttendance() {
                   alt="Sangguniang Kabataan ng Potrero members together"
                 />
                 <div className="sk-kiosk-ready-content">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold tracking-wider uppercase mb-7">
+                  <span className="sk-kiosk-online-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold tracking-wider uppercase mb-6">
                     <Wifi className="w-3.5 h-3.5" />
-                    {selectedActivity ? 'Ready to scan' : 'Choose activity first'}
+                    NFC reader online
                   </span>
 
                   <div className="sk-scan-ring w-36 h-36 rounded-full border border-white/15 flex items-center justify-center mb-6">
@@ -188,26 +186,19 @@ export default function KioskAttendance() {
                   </div>
 
                   <h2 className="text-2xl font-bold mb-2">
-                    {selectedActivity ? 'Tap your NFC card' : 'What are you here to do?'}
+                    {selectedActivity ? 'Tap to check in' : 'Select an Activity to Begin'}
                   </h2>
                   <p className="text-sm text-blue-100 mb-5">
                     {selectedActivity
-                      ? 'Hold your registered card near the reader to record attendance.'
-                      : 'Select the activity for today before tapping your card.'}
+                      ? 'Hold your registered card near the reader.'
+                      : 'Choose an activity below, then tap your NFC card to log your attendance.'}
                   </p>
 
                   <div className="sk-kiosk-activity-picker">
-                    <div className="sk-kiosk-activity-select-head">
-                      <span className="sk-kiosk-activity-icon">
-                        <ClipboardCheck className="h-5 w-5" />
-                      </span>
-                      <span className="sk-kiosk-activity-label">
-                        <span>ACTIVITY</span>
-                        <strong>Choose your duty type</strong>
-                      </span>
-                      <span className="sk-kiosk-required-tag">REQUIRED</span>
-                    </div>
-
+                    <label className="sk-kiosk-activity-caption" htmlFor="kiosk-activity">
+                      <span className="sk-kiosk-activity-caption-dot" aria-hidden="true" />
+                      ACTIVITY / PURPOSE
+                    </label>
                     <label className="sk-kiosk-select-field" htmlFor="kiosk-activity">
                       <select
                         id="kiosk-activity"
@@ -218,7 +209,7 @@ export default function KioskAttendance() {
                         }}
                         aria-label="Select today's activity"
                       >
-                        <option value="">Select an activity</option>
+                        <option value="">Select an activity...</option>
                         {attendanceActivities.map((activity) => (
                           <option key={activity} value={activity}>
                             {activity}
@@ -227,39 +218,8 @@ export default function KioskAttendance() {
                       </select>
                       <ChevronDown className="sk-kiosk-select-chevron h-5 w-5" aria-hidden="true" />
                     </label>
-
-                    <div className={`sk-kiosk-activity-preview${selectedActivity ? ' is-selected' : ''}`}>
-                      <span className="sk-kiosk-activity-preview-dot" />
-                      <span>{selectedActivity || 'No activity selected'}</span>
-                      {selectedActivity && <Check className="ml-auto h-4 w-4" />}
-                    </div>
                   </div>
 
-                  {!selectedActivity && (
-                    <p className="sk-kiosk-activity-warning" role="status">
-                      <AlertCircle className="h-4 w-4 shrink-0" />
-                      Choose an activity before tapping your NFC card.
-                    </p>
-                  )}
-
-                  {selectedActivity && (
-                    <div className="sk-kiosk-selected-activity">
-                      <span className="sk-kiosk-selected-check">
-                        <Check className="h-3.5 w-3.5" />
-                      </span>
-                      <span>
-                        Selected: <strong>{selectedActivity}</strong>
-                      </span>
-                    </div>
-                  )}
-
-                  <p className="sk-kiosk-activity-note">
-                    Late status applies only to Regular Duty: 8:00 AM start with a 15-minute grace period.
-                  </p>
-
-                  <span className="sk-kiosk-scan-hint">
-                    {selectedActivity ? 'Tap in / Tap out' : 'Choose an activity to continue'}
-                  </span>
                 </div>
               </div>
             )}
@@ -299,10 +259,10 @@ export default function KioskAttendance() {
             {screenState === 'ERROR' && (
               <div className="h-full min-h-[410px] rounded-2xl bg-red-50 border border-red-200 p-10 flex flex-col items-center justify-center text-center">
                 <span className="px-3 py-1 rounded-full bg-red-100 text-red-700 text-[11px] font-semibold uppercase tracking-wider mb-5">
-                  {result?.activityRequired ? 'Activity required' : 'Scan notice'}
+                  {result?.activityRequired ? 'ACTION REQUIRED' : 'Scan notice'}
                 </span>
                 <h2 className="text-xl font-bold text-red-900 mb-2">
-                  {result?.activityRequired ? 'Select an activity first' : 'Card not recognized'}
+                  {result?.activityRequired ? 'Activity Selection Required' : 'Card not recognized'}
                 </h2>
                 <p className="text-sm text-red-700 mb-6">
                   {result?.message || 'Card not recognized? Ask the SK Secretary for help.'}
