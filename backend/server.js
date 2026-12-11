@@ -15,6 +15,11 @@ import adminRoutes from './routes/admin.js';
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+if (!process.env.JWT_SECRET) {
+  console.warn('Warning: JWT_SECRET is not set in environment variables.');
+}
+
 app.use('/api/admin', adminRoutes);
 
 const formatPhtTime = (value) => {
@@ -25,6 +30,15 @@ const formatPhtTime = (value) => {
       : DateTime.fromSQL(String(value), { zone: 'Asia/Manila' });
   return dt.setZone('Asia/Manila').toFormat('hh:mm a');
 };
+
+// Root status route
+app.get('/', (req, res) => {
+  res.status(200).json({
+    ok: true,
+    service: 'sk-attendance-api',
+    timezone: 'Asia/Manila',
+  });
+});
 
 // Health check
 app.get('/api/health', async (req, res) => {
@@ -214,6 +228,14 @@ app.post('/api/attendance/tap', async (req, res) => {
     console.error('Tap error:', err);
     return res.status(500).json({ message: 'Server error while recording tap.' });
   }
+});
+
+// JSON 404 handler for unmatched routes
+app.use((req, res) => {
+  res.status(404).json({
+    ok: false,
+    message: `Route not found: ${req.method} ${req.originalUrl}`,
+  });
 });
 
 const PORT = process.env.PORT || 5000;
