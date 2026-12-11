@@ -2293,7 +2293,7 @@ export default function AdminWorkspace() {
                     <strong className="text-[#0b1f3a]">{derivedMonthHeading || monthFilter}</strong>.
                   </div>
                 ) : (
-                  <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xs">
+                  <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 shadow-2xs">
                     <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
                       <div>
                         <h2 className="text-base font-bold text-[#0b1f3a]">
@@ -2387,25 +2387,25 @@ export default function AdminWorkspace() {
                     </div>
 
                     <div className="border border-slate-200 rounded-xl overflow-hidden">
-                      <div className="grid grid-cols-12 bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                        <div className="col-span-5 py-2.5 px-4 text-center border-r border-slate-200">
+                      <div className="grid grid-cols-1 sm:grid-cols-12 bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                        <div className="sm:col-span-5 py-2.5 px-4 text-center sm:border-r border-b sm:border-b-0 border-slate-200">
                           WEEK (Tap-In, Tap-Out & Manual Logs)
                         </div>
-                        <div className="col-span-7 py-2.5 px-4 text-center">
+                        <div className="sm:col-span-7 py-2.5 px-4 text-center">
                           ACCOMPLISHMENT/S
                         </div>
                       </div>
 
                       <div className="divide-y divide-slate-200 text-xs">
                         {draftEntries.map((entry) => (
-                          <div key={entry.id} className="grid grid-cols-12">
-                            <div className="col-span-5 p-3.5 border-r border-slate-200 space-y-2 bg-slate-50/40">
+                          <div key={entry.id} className="grid grid-cols-1 sm:grid-cols-12">
+                            <div className="min-w-0 sm:col-span-5 p-3.5 sm:border-r border-slate-200 space-y-2 bg-slate-50/40">
                               <select
                                 value={entry.activity || 'Regular Duty'}
                                 onChange={(e) =>
                                   handleUpdateRow(entry.id, 'activity', e.target.value)
                                 }
-                                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-medium"
+                                className="min-w-0 w-full max-w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-medium"
                               >
                                 <option value="">No attendance activity</option>
                                 {attendanceActivities.map((activity) => (
@@ -2421,9 +2421,9 @@ export default function AdminWorkspace() {
                                   handleUpdateRow(entry.id, 'entryDate', e.target.value)
                                 }
                                 aria-label="Accomplishment date"
-                                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-medium"
+                                className="min-w-0 w-full max-w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-medium"
                               />
-                              <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                              <div className="break-words text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                                 {entry.weekAndDate}
                               </div>
                               <div className="grid grid-cols-3 gap-1.5">
@@ -2455,7 +2455,7 @@ export default function AdminWorkspace() {
                               </div>
                             </div>
 
-                            <div className="col-span-7 p-3.5 flex flex-col justify-between gap-2">
+                            <div className="min-w-0 sm:col-span-7 p-3.5 flex flex-col justify-between gap-2">
                               <textarea
                                 rows={3}
                                 value={entry.accomplishment}
@@ -2665,8 +2665,8 @@ export default function AdminWorkspace() {
 
         {/* Manual Attendance Modal */}
         {attModal.open && (
-          <div className="fixed inset-0 z-50 bg-[#0b1f3a]/50 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-6 shadow-xl">
+          <div className="fixed inset-0 z-50 bg-[#0b1f3a]/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+            <div className="w-full max-w-md max-h-[calc(100dvh-1.5rem)] overflow-y-auto bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-xl">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-base font-bold text-[#0b1f3a]">Manual Attendance Entry</h3>
                 <button
@@ -2721,14 +2721,14 @@ export default function AdminWorkspace() {
                   </select>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block font-semibold text-slate-700 mb-1">Time In (24h)</label>
                     <input
                       type="time"
                       value={attModal.timeIn}
                       onChange={(e) => setAttModal((m) => ({ ...m, timeIn: e.target.value }))}
-                      className="w-full rounded-xl border border-slate-300 px-3 py-2"
+                      className="min-w-0 w-full rounded-xl border border-slate-300 px-3 py-2"
                     />
                   </div>
                   <div>
@@ -2737,7 +2737,7 @@ export default function AdminWorkspace() {
                       type="time"
                       value={attModal.timeOut}
                       onChange={(e) => setAttModal((m) => ({ ...m, timeOut: e.target.value }))}
-                      className="w-full rounded-xl border border-slate-300 px-3 py-2"
+                      className="min-w-0 w-full rounded-xl border border-slate-300 px-3 py-2"
                     />
                   </div>
                 </div>
