@@ -309,25 +309,54 @@ router.get('/personnel', async (req, res) => {
               c.id AS card_id, c.card_uid, c.last4, c.status AS card_status, c.assigned_at
        FROM personnel p
        LEFT JOIN nfc_cards c
-         ON c.id = (
-           SELECT id FROM nfc_cards
-           WHERE personnel_id = p.id
-           ORDER BY FIELD(status, 'Active', 'Deactivated', 'Replaced'), id DESC
-           LIMIT 1
-         )
+         ON c.personnel_id = p.id
        WHERE p.status = 'Active'
-       ORDER BY p.full_name ASC`
+       ORDER BY p.full_name ASC, c.id DESC`
     );
 
+    const cardStatusPriority = {
+      Active: 0,
+      Deactivated: 1,
+      Replaced: 2,
+    };
+    const personnelById = new Map();
+
+    for (const row of rows) {
+      if (!personnelById.has(row.id)) {
+        personnelById.set(row.id, {
+          id: row.id,
+          fullName: row.full_name,
+          position: row.position,
+          cardId: null,
+          cardUid: null,
+          last4: null,
+          cardStatus: null,
+          assignedAt: null,
+        });
+      }
+
+      if (!row.card_id) continue;
+
+      const personnel = personnelById.get(row.id);
+      const currentPriority = cardStatusPriority[personnel.cardStatus] ?? 3;
+      const nextPriority = cardStatusPriority[row.card_status] ?? 3;
+      if (
+        personnel.cardId === null ||
+        nextPriority < currentPriority ||
+        (nextPriority === currentPriority && row.card_id > personnel.cardId)
+      ) {
+        personnel.cardId = row.card_id;
+        personnel.cardUid = row.card_uid;
+        personnel.last4 = row.last4;
+        personnel.cardStatus = row.card_status;
+        personnel.assignedAt = row.assigned_at;
+      }
+    }
+
     res.json({
-      personnel: rows.map((r) => ({
-        id: r.id,
-        fullName: r.full_name,
-        position: r.position,
-        cardId: r.card_id,
-        last4: r.last4,
-        cardStatus: r.card_status || 'Unassigned',
-        assignedAt: r.assigned_at,
+      personnel: [...personnelById.values()].map((person) => ({
+        ...person,
+        cardStatus: person.cardStatus || 'Unassigned',
       })),
     });
   } catch (err) {
