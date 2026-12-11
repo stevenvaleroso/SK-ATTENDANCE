@@ -33,6 +33,34 @@
   box-shadow: 16px 0 40px rgb(12 25 50 / 12%);
 }
 
+.sk-mobile-menu-button,
+.sk-mobile-nav-close {
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--sk-line);
+  border-radius: 0.875rem;
+  background: #fff;
+  color: var(--sk-ink);
+  cursor: pointer;
+}
+
+.sk-mobile-menu-button:hover,
+.sk-mobile-nav-close:hover {
+  background: #edf4ff;
+}
+
+.sk-mobile-nav-backdrop {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  cursor: default;
+}
+
 .sk-sidebar > div:first-child,
 .sk-sidebar > div:last-child {
   border-color: rgb(255 255 255 / 9%) !important;
@@ -239,14 +267,78 @@
 }
 
 @media (max-width: 767px) {
+  .sk-mobile-menu-button,
+  .sk-mobile-nav-close {
+    display: inline-flex;
+  }
+
+  .sk-mobile-sidebar-open {
+    position: fixed !important;
+    z-index: 50 !important;
+    inset: 0 auto 0 0 !important;
+    display: flex !important;
+    width: min(84vw, 20rem) !important;
+    max-width: 20rem;
+    height: 100dvh;
+    box-shadow: 20px 0 50px rgb(8 25 57 / 28%);
+    animation: sk-sidebar-enter 180ms ease-out;
+  }
+
+  .sk-topbar {
+    padding: 0.875rem 1rem;
+  }
+
+  .sk-topbar > div:first-child {
+    align-items: flex-start;
+  }
+
+  .sk-topbar-heading {
+    width: 100%;
+  }
+
+  .sk-topbar > div:first-child > div:last-child {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .sk-topbar > div:first-child > div:last-child > * {
+    max-width: 100%;
+  }
+
+  .sk-topbar h1 {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
   .admin-workspace main {
     padding-right: 1rem;
     padding-left: 1rem;
+    padding-top: 1rem;
   }
 
   .sk-hero {
     border-radius: 22px !important;
     background-position: center, 53% center;
+  }
+
+  .admin-workspace main table {
+    min-width: 42rem;
+  }
+
+  .sk-back-button {
+    min-height: 2.5rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@keyframes sk-sidebar-enter {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
   }
 }
 

@@ -29,6 +29,7 @@ import {
   ChevronRight,
   ShieldCheck,
   Save,
+  Menu,
 } from 'lucide-react';
 import skCover from '../assets/SKCOVER.jpg';
 import './AdminWorkspace.css';
@@ -282,6 +283,7 @@ export default function AdminWorkspace() {
   const todayStr = getManilaToday();
 
   const [activeTab, setActiveTab] = useState('overview');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -1501,15 +1503,32 @@ export default function AdminWorkspace() {
   return (
     <div className="admin-workspace min-h-screen flex bg-[#f5f6fc] text-slate-900">
       {/* Left Sidebar Navigation */}
-      <aside className="sk-sidebar hidden md:flex md:w-64 lg:w-72 md:flex-col md:fixed md:inset-y-0 bg-white text-slate-700 border-r border-slate-200 z-30">
+      {mobileNavOpen && (
+        <button
+          type="button"
+          aria-label="Close navigation menu"
+          className="sk-mobile-nav-backdrop fixed inset-0 z-40 bg-slate-950/50 md:hidden"
+          onClick={() => setMobileNavOpen(false)}
+        />
+      )}
+
+      <aside className={`sk-sidebar hidden md:flex md:w-64 lg:w-72 md:flex-col md:fixed md:inset-y-0 bg-white text-slate-700 border-r border-slate-200 z-30${mobileNavOpen ? ' sk-mobile-sidebar-open' : ''}`}>
         <div className="px-5 py-5 border-b border-slate-100 flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 ring-1 ring-blue-200 flex items-center justify-center font-extrabold text-sm text-white shadow-sm">
             SK
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <div className="text-sm font-bold tracking-tight text-slate-900">SK Potrero</div>
             <div className="text-[11px] text-slate-500">Duty & Report Console</div>
           </div>
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            className="sk-mobile-nav-close md:hidden"
+            onClick={() => setMobileNavOpen(false)}
+          >
+            <X className="h-5 w-5" />
+          </button>
         </div>
 
         <div className="px-4 py-5 flex-1 space-y-1.5 overflow-y-auto">
@@ -1522,7 +1541,10 @@ export default function AdminWorkspace() {
               <button
                 key={id}
                 type="button"
-                onClick={() => setActiveTab(id)}
+                onClick={() => {
+                  setActiveTab(id);
+                  setMobileNavOpen(false);
+                }}
                 className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                   active
                     ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-md shadow-blue-200'
@@ -1570,13 +1592,24 @@ export default function AdminWorkspace() {
         {/* Top Utility Bar */}
         <header className="sk-topbar sticky top-0 z-20 bg-[#f5f6fc]/95 backdrop-blur-md border-b border-slate-200/80 px-5 sm:px-8 py-3.5">
           <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-blue-600">
-                Sangguniang Kabataan ng Potrero
+            <div className="sk-topbar-heading flex min-w-0 items-center gap-3">
+              <button
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded={mobileNavOpen}
+                className="sk-mobile-menu-button md:hidden"
+                onClick={() => setMobileNavOpen(true)}
+              >
+                <Menu className="h-5 w-5" />
+              </button>
+              <div className="min-w-0">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-blue-600">
+                  Sangguniang Kabataan ng Potrero
+                </div>
+                <h1 className="truncate text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
+                  {navItems.find((n) => n.id === activeTab)?.label || 'Duty Attendance & Roster'}
+                </h1>
               </div>
-              <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
-                {navItems.find((n) => n.id === activeTab)?.label || 'Duty Attendance & Roster'}
-              </h1>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -1640,24 +1673,6 @@ export default function AdminWorkspace() {
             </div>
           </div>
 
-          {/* Mobile Navigation Tabs */}
-          <div className="flex md:hidden items-center gap-1.5 overflow-x-auto pt-3 mt-3 border-t border-slate-100">
-            {navItems.map(({ id, label, icon: Icon }) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setActiveTab(id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer ${
-                  activeTab === id
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-white text-slate-600'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                {label}
-              </button>
-            ))}
-          </div>
         </header>
 
         <main className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-6 space-y-6">
@@ -1829,7 +1844,7 @@ export default function AdminWorkspace() {
                           setAttendanceScope('week');
                           setWeekAnchorDate(dateFilter || todayStr);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[#1d4ed8] text-xs font-semibold transition cursor-pointer"
+                        className="sk-back-button inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[#1d4ed8] text-xs font-semibold transition cursor-pointer"
                       >
                         <ArrowLeft className="w-3.5 h-3.5" />
                         Back to Weekly
@@ -2104,7 +2119,7 @@ export default function AdminWorkspace() {
                           setAttendanceScope('week');
                           setWeekAnchorDate(dateFilter || todayStr);
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 text-[11px] font-semibold text-[#1d4ed8] cursor-pointer"
+                        className="sk-back-button inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 text-[11px] font-semibold text-[#1d4ed8] cursor-pointer"
                       >
                         <ArrowLeft className="w-3 h-3" />
                         Back to Weekly

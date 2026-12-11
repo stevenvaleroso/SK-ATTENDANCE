@@ -113,7 +113,7 @@ export default function AdminLogin() {
                 your workspace.
               </h2>
               <p>
-                Attendance, NFC records, and monthly reports for the youth of Potrero.
+                Attendance, NFC records, and monthly reports for the SK Council and Staff of SK Potrero.
               </p>
             </div>
           </section>
