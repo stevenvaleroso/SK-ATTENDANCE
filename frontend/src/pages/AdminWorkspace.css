@@ -277,6 +277,7 @@
     z-index: 50 !important;
     inset: 0 auto 0 0 !important;
     display: flex !important;
+    flex-direction: column !important;
     width: min(84vw, 20rem) !important;
     max-width: 20rem;
     height: 100dvh;
